@@ -1,0 +1,74 @@
+{
+  "name": "vue-overlay-scroll-area",
+  "version": "0.0.0",
+  "description": "Vue 3 scroll area with native scrolling and overlay scrollbars that appear while scrolling, built on Reka UI.",
+  "keywords": [
+    "overlay-scrollbar",
+    "reka-ui",
+    "scroll-area",
+    "scrollbar",
+    "vue",
+    "vue3"
+  ],
+  "homepage": "https://github.com/IlyaSemenov/vue-overlay-scroll-area#readme",
+  "bugs": "https://github.com/IlyaSemenov/vue-overlay-scroll-area/issues",
+  "license": "MIT",
+  "author": "Ilya Semenov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IlyaSemenov/vue-overlay-scroll-area.git"
+  },
+  "files": [
+    "README.md",
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json",
+    "./style.css": {
+      "types": "./dist/style.d.css.ts",
+      "default": "./dist/style.css"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "oxlint --fix && oxfmt",
+    "lint:check": "oxlint && oxfmt --check",
+    "prepare": "lefthook install",
+    "prepublishOnly": "bun run build",
+    "release": "changesets-release",
+    "test": "bun test",
+    "test:package": "bun run build && bun test ./tests/package/consumer.package-test.ts",
+    "types": "bun check && bun check -p tests"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
+    "@changesets/cli": "^3.1.0",
+    "@ilyasemenov/oxc-config": "^0.1.3",
+    "@tsconfig/bun": "^1.0.12",
+    "@types/bun": "^1.4.5",
+    "changesets-release": "^2.4.1",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "playwright-core": "^1.65.2",
+    "publint": "^0.3.25",
+    "reka-ui": "^2.12.0",
+    "tsdown": "^0.23.9",
+    "typescript": "^7.0.2",
+    "typescript-5": "npm:typescript@5.9.3",
+    "vue": "^3.5.47"
+  },
+  "peerDependencies": {
+    "reka-ui": "^2.4.0",
+    "vue": "^3.5.0"
+  },
+  "packageManager": "bun@1.4.5"
+}

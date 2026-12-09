@@ -1,0 +1,119 @@
+/*
+ * Styles of OverlayScrollArea.
+ * Every custom property falls back to its default where it is read, so an ancestor such as `:root` can set it for all areas.
+ */
+
+/* A flex column lets the viewport shrink to the height that the area gets, such as in a flex column or under `max-height`. */
+.overlay-scroll-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.overlay-scroll-area-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Reka UI sets the same minimum width when the horizontal scrollbar sets up, which the server does after it renders the viewport, so the content would be squeezed into the viewport until hydration. */
+.overlay-scroll-area:not([data-axis="y"])
+  > .overlay-scroll-area-viewport
+  > .overlay-scroll-area-content {
+  min-width: fit-content;
+}
+
+/* Lets content that only scrolls horizontally, such as the columns of a board, take the height of the area. */
+.overlay-scroll-area[data-axis="x"] > .overlay-scroll-area-viewport > .overlay-scroll-area-content {
+  height: 100%;
+}
+
+/* The scrollbar spans the hit area, and its thumb draws a thinner bar at the outer edge. */
+.overlay-scroll-area-scrollbar {
+  display: flex;
+  box-sizing: border-box;
+  touch-action: none;
+  user-select: none;
+}
+
+.overlay-scroll-area-scrollbar[data-orientation="vertical"] {
+  width: var(--overlay-scroll-area-hit-thickness, 12px);
+  padding-block: var(--overlay-scroll-area-inset, 2px);
+}
+
+.overlay-scroll-area-scrollbar[data-orientation="horizontal"] {
+  flex-direction: column;
+  height: var(--overlay-scroll-area-hit-thickness, 12px);
+  padding-inline: var(--overlay-scroll-area-inset, 2px);
+}
+
+.overlay-scroll-area-scrollbar[data-state="visible"] {
+  animation: overlay-scroll-area-fade-in var(--overlay-scroll-area-fade-in-duration, 150ms) ease-out;
+}
+
+/* Reka UI unmounts a hidden scrollbar when this animation ends. */
+.overlay-scroll-area-scrollbar[data-state="hidden"] {
+  animation: overlay-scroll-area-fade-out var(--overlay-scroll-area-fade-out-duration, 300ms)
+    ease-in forwards;
+}
+
+/* The component keeps a pressed scrollbar mounted after it is hidden, so that it stays visible while the pointer holds it; the opacity overrides the animations rather than stopping them, which would restart them when the press ends. */
+.overlay-scroll-area-scrollbar:active {
+  opacity: 1 !important;
+}
+
+.overlay-scroll-area-thumb {
+  position: relative;
+  flex: 1;
+}
+
+.overlay-scroll-area-thumb::before {
+  content: "";
+  position: absolute;
+  border-radius: var(--overlay-scroll-area-radius, 9999px);
+  background: var(
+    --overlay-scroll-area-thumb-color,
+    color-mix(in srgb, currentColor 35%, transparent)
+  );
+  transition: background-color 150ms;
+}
+
+.overlay-scroll-area-thumb:hover::before {
+  background: var(
+    --overlay-scroll-area-thumb-hover-color,
+    color-mix(in srgb, currentColor 55%, transparent)
+  );
+}
+
+/* Forced colors replace the color of the thumb with the background color of the page, which would hide it. */
+@media (forced-colors: active) {
+  .overlay-scroll-area-thumb::before,
+  .overlay-scroll-area-thumb:hover::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
+.overlay-scroll-area-scrollbar[data-orientation="vertical"] > .overlay-scroll-area-thumb::before {
+  inset-block: 0;
+  inset-inline-end: var(--overlay-scroll-area-inset, 2px);
+  width: var(--overlay-scroll-area-thickness, 4px);
+}
+
+.overlay-scroll-area-scrollbar[data-orientation="horizontal"] > .overlay-scroll-area-thumb::before {
+  inset-inline: 0;
+  bottom: var(--overlay-scroll-area-inset, 2px);
+  height: var(--overlay-scroll-area-thickness, 4px);
+}
+
+@keyframes overlay-scroll-area-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes overlay-scroll-area-fade-out {
+  to {
+    opacity: 0;
+  }
+}
