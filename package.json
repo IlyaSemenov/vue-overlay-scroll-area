@@ -1,6 +1,6 @@
 {
   "name": "vue-overlay-scroll-area",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Vue 3 scroll area with native scrolling and overlay scrollbars that appear while scrolling, built on Reka UI.",
   "keywords": [
     "overlay-scrollbar",
