@@ -243,10 +243,13 @@ To give the viewport, which takes the keyboard focus, an accessible name or othe
 The area renders the same markup on the server and in the browser, so it hydrates without mismatches, and its content scrolls and keeps its layout before hydration.
 The server renders the viewport and its content without scrollbars.
 
-The viewport is focusable, so the keyboard scrolls it once it has focus.
 Dragging a thumb scrolls the content, and pressing the strip of a scrollbar outside its thumb scrolls to that position.
 While a scrollbar is shown, its hit area takes the presses over the edge of the content under it.
 Over a scrollbar, Reka UI handles the wheel.
+
+The viewport is focusable, so the keyboard scrolls it once it has focus.
+When the content has focusable elements, such as the cards of a board, moving the focus to them scrolls the area, and the viewport only adds a stop to the Tab order.
+To remove that stop, pass `tabindex: undefined` in `viewportAttrs`, which needs Reka UI 2.12 or newer; Chrome and Firefox then make the viewport focusable only while its content has nothing to focus.
 
 ## Comparison with overlayscrollbars-vue
 

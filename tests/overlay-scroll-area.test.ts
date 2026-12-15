@@ -96,8 +96,9 @@ describe("board", () => {
         viewport.getAttribute("role"),
         viewport.getAttribute("aria-label"),
         viewport.classList.contains("board-viewport"),
+        viewport.getAttribute("tabindex"),
       ]),
-    ).toEqual(["group", "Board", true])
+    ).toEqual(["group", "Board", true, null])
   })
 
   it("limits a long column to the height of the board so that it scrolls", async () => {

@@ -16,6 +16,7 @@ function renderCards(count: number) {
  * A horizontal board of columns that scroll vertically, as in a task tracker.
  *
  * The board puts its padding inside the scrolling content and ends with a button whose label truncates.
+ * Its viewport is not a stop of the Tab order, since the button is.
  * It stores its exposed viewport in `window.boardViewport` once mounted.
  */
 export const Board = defineComponent({
@@ -36,6 +37,7 @@ export const Board = defineComponent({
             role: "group",
             "aria-label": "Board",
             class: "board-viewport",
+            tabindex: undefined,
           },
         },
         () =>

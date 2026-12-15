@@ -18,11 +18,11 @@ export type OverlayScrollAreaVisibility = "scroll" | "hover" | "auto"
  * Attributes of the viewport of a scroll area.
  *
  * Its class is added to the class of the viewport.
- * Excluded are the style, which sets the overflow of the axes, the attributes that would replace the content, and `tabindex`, which Reka UI before 2.12 overrides.
+ * Excluded are the style, which sets the overflow of the axes, and the attributes that would replace the content.
  */
 export type OverlayScrollAreaViewportAttrs = Omit<
   HTMLAttributes,
-  "style" | "innerHTML" | "innerText" | "textContent" | "tabindex"
+  "style" | "innerHTML" | "innerText" | "textContent"
 >
 
 /** Orientation of a scrollbar. */
